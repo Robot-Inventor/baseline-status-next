@@ -57,11 +57,6 @@ interface BaselineStatusData {
     name: string;
 }
 
-interface BaselineStatusError {
-    code: number;
-    message: string;
-}
-
 /**
  * Returns feature's low_date as mm-yyyy string or empty string if low_date
  * is not present.
@@ -171,24 +166,29 @@ const BaselineStatus = async ({
     className,
     ...props
 }: BaselineStatusProps & HTMLAttributes<HTMLDivElement>): Promise<ReactNode> => {
-    const url = API_ENDPOINT + featureId;
-    const response = await fetch(url, {
-        cache: "force-cache",
-        next: {
-            revalidate: FETCH_CACHE_TTL_SECONDS
-        }
-    });
+    const normalizedFeatureId = featureId.trim();
 
-    const responseJson = (await response.json()) as BaselineStatusData | BaselineStatusError;
+    let responseJson: BaselineStatusData | null = null;
+    if (normalizedFeatureId) {
+        const response = await fetch(API_ENDPOINT + normalizedFeatureId, {
+            next: {
+                revalidate: FETCH_CACHE_TTL_SECONDS
+            }
+        });
+
+        if (response.ok) {
+            responseJson = (await response.json()) as BaselineStatusData;
+        }
+    }
 
     const missingFeature = {
         baseline: {
             status: "no_data"
         },
-        name: featureId || "Unknown feature"
+        name: normalizedFeatureId || "Unknown feature"
     } as const satisfies BaselineStatusData;
 
-    const feature = response.ok && "baseline" in responseJson ? responseJson : missingFeature;
+    const feature = responseJson && "baseline" in responseJson ? responseJson : missingFeature;
     const baseline = feature.baseline.status;
 
     const preTitle = baseline === "limited" || baseline === "no_data" ? <></> : <strong>Baseline</strong>;
@@ -278,14 +278,13 @@ const BaselineStatus = async ({
                     {baseline === "no_data" ? (
                         <></>
                     ) : (
-                        // oxlint-disable-next-line react-doctor/anchor-ambiguous-text
                         <a
-                            href={`https://github.com/web-platform-dx/web-features/blob/main/features/${featureId}.yml`}
+                            href={`https://github.com/web-platform-dx/web-features/blob/main/features/${normalizedFeatureId}.yml.dist`}
                             target={openInNewTab ? "_blank" : "_top"}
                             // oxlint-disable-next-line no-undefined
                             rel={openInNewTab ? "noopener noreferrer" : undefined}
                         >
-                            Learn more
+                            Compatibility data
                         </a>
                     )}
                 </p>
