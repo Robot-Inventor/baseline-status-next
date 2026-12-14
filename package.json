@@ -28,8 +28,8 @@
     "provenance": true
   },
   "scripts": {
-    "lint": "oxlint src",
-    "build": "tsc && shx cp \"./src/**/*.module.css\" \"./dist\"",
+    "lint": "oxlint --type-check src",
+    "build": "tsrs && shx cp \"./src/**/*.module.css\" \"./dist\"",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "ci:version": "changeset version",
@@ -50,6 +50,6 @@
     "oxfmt": "^0.83.0",
     "oxlint": "^1.95.0",
     "shx": "^0.4.0",
-    "typescript": "^7.0.2"
+    "tsrs": "^7.1.0-rc.4"
   }
 }
