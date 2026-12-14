@@ -1,5 +1,11 @@
 # @robot-inventor/baseline-status-next
 
+## 1.1.0
+
+### Minor Changes
+
+- [#191](https://github.com/Robot-Inventor/baseline-status-next/pull/191) [`78ecc00`](https://github.com/Robot-Inventor/baseline-status-next/commit/78ecc003b788d27c052789ee943210807e894d30) Thanks [@Robot-Inventor](https://github.com/Robot-Inventor)! - feat: sync with upstream `baseline-status` v1.2.1 and handle empty `featureId` without fetching
+
 ## 1.0.1
 
 ### Patch Changes
